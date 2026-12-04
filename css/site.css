@@ -1,0 +1,773 @@
+/* Solid Product Design -- shared site chrome.
+ *
+ * Single source of truth for everything that must be identical on every page:
+ * design tokens, reset, typography, skip link, navigation (incl. submenus),
+ * buttons, page headers, the CTA band and the site footer.
+ *
+ * Page-specific CSS stays in that page's own <style> block, which loads after
+ * this file and therefore wins where the two overlap. labs.html is a
+ * light-theme page and overrides --gray-10, --gray-bg and body there.
+ *
+ * Extracted 2026-12-04 from index.html, which carried the shipped (PR #169)
+ * version of the chrome. Three values were canonicalised in the process:
+ *   - --gray-30 is #B2B2B2 per the brand guide (five pages had #B3B3B3)
+ *   - .nav-header keeps -webkit-backdrop-filter, which four pages lacked, so
+ *     the sticky nav now blurs on Safari <= 17 everywhere
+ *   - --font-body / --font-heading are defined; .skip-link referenced
+ *     --font-body on five pages but nothing declared it
+ */
+
+/* ==================== Design tokens ===================================================== */
+/* CSS Variables */
+:root {
+  --primary-blue: #0495F6;
+  --primary-yellow: #FFB75A;
+  --dark-bg: #1A1A1A;
+  --black: #000000;
+  --gray-70: #4D4D4D;
+  --gray-50: #808080;
+  --gray-30: #B2B2B2;
+  /* Filled brand-blue surfaces take blue-900 text. White on #0495F6 is only
+     3.17:1 and fails AA at body size; #011A2B on it is 5.60:1, so the bright
+     blue stays and the text carries the contrast. */
+  --on-primary: #011A2B;
+  --gray-10: #E5E5E5;
+  --white: #FFFFFF;
+  /* Named so the --font-body reference in .skip-link resolves; these are the
+     two families the pages already load from Google Fonts. */
+  --font-body: "DM Sans", sans-serif;
+  --font-heading: "Quicksand", sans-serif;
+}
+
+/* ==================== Reset and base ==================================================== */
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ==================== Typography ======================================================== */
+/* Typography System - Brand Headings (H1, Brand H2s) */
+h1 {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+/* Typography System - Default H2 (Informational) */
+h2 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+/* Typography System - Brand H2s (CTAs, Flagship Sections) */
+.pillars-section h2, .cta-section h2, .cta-content h2 {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Typography System - H3 Subsection/Card Headings */
+h3 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+/* Typography System - H4-H6 Labels/Small Headers */
+h4, h5, h6 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+/* ==================== Text emphasis ===================================================== */
+/* Text emphasis styles */
+.text-highlight {
+  background-color: var(--primary-blue);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+.text-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--primary-blue);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* ==================== Skip link ========================================================= */
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--primary-blue);
+  color: var(--on-primary);
+  z-index: 2000;
+  text-decoration: none;
+  font-family: var(--font-body);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+}
+
+/* ==================== Fragment targets ================================= */
+/* The Services submenu links into services.html by #id, including from other
+   pages. html{scroll-behavior:smooth} is already set above, so this is all
+   that is needed to stop a target landing underneath the sticky nav -- and
+   unlike a scroll handler it also works on a cold page load. */
+:target {
+  scroll-margin-top: 7rem;
+}
+
+/* ==================== Navigation ======================================================== */
+/* Navigation */
+.nav-header {
+  position: sticky;
+  top: 0;
+  background: rgba(229, 229, 229, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 1rem 2rem;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo img {
+  height: 68px;
+  width: auto;
+  max-width: 100%;
+  min-width: 75px;
+  display: block;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-menu a {
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-blue);
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--primary-blue);
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.nav-menu a.active {
+  color: var(--primary-blue);
+}
+
+/* Mobile Menu Toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--black);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+/* ==================== Navigation -- flagship highlight (Agentic AI) ===================== */
+/* ==================== Agentic AI / Hapimatic bridge (prototype 2026-10) ==================== */
+.nav-menu a.nav-highlight {
+  background: var(--primary-blue);
+  color: var(--on-primary);
+  padding: 0.45em 0.8em;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.nav-menu a.nav-highlight::after {
+  display: none;
+}
+
+.nav-menu a.nav-highlight:hover {
+  background: #0263A3;
+  color: var(--white);
+}
+
+/* ==================== Navigation -- submenus ============================================ */
+/* ==================== Nav submenus (multipage, 2026-12) ====================
+   Grouped nav after mistywest.com. The parent stays a real link to its own
+   page; a separate disclosure button owns the submenu so the parent is still
+   one click away and the submenu is still reachable by keyboard. Submenu
+   links are scoped as .nav-menu .nav-submenu a so they outrank .nav-menu a
+   on specificity rather than on source order. */
+.nav-item-has-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nav-submenu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nav-submenu-toggle::after {
+  content: '';
+  width: 0.38rem;
+  height: 0.38rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.nav-item-has-menu:hover .nav-submenu-toggle, .nav-submenu-toggle[aria-expanded="true"] {
+  color: var(--primary-blue);
+}
+
+.nav-submenu-toggle[aria-expanded="true"]::after {
+  transform: translateY(0.12rem) rotate(225deg);
+}
+
+.nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: -0.75rem;
+  min-width: 15rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 1001;
+}
+
+.nav-item-has-menu:hover > .nav-submenu, .nav-item-has-menu:focus-within > .nav-submenu, .nav-submenu-toggle[aria-expanded="true"] + .nav-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-menu .nav-submenu a {
+  display: block;
+  padding: 0.55rem 1.25rem;
+  color: var(--gray-70);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.nav-menu .nav-submenu a::after {
+  display: none;
+}
+
+.nav-menu .nav-submenu a:hover, .nav-menu .nav-submenu a.active {
+  color: var(--primary-blue);
+  background: var(--gray-10);
+}
+
+/* ==================== Buttons =========================================================== */
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary-blue);
+  color: var(--on-primary);
+  border: 2px solid var(--primary-blue);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  /* background drops out on hover, so the dark fill text must go white */
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(4, 149, 246, 0.3);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+  background: transparent;
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.btn-ghost:hover {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ==================== Page header ======================================================= */
+/* Services Section Styles */
+.page-header {
+  padding: 6rem 2rem 2rem;
+  text-align: center;
+  background: var(--black);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-header h1, .page-header h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  color: var(--gray-10);
+  line-height: 1.7;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ==================== CTA band ========================================================== */
+/* CTA Section */
+.cta-section {
+  position: relative;
+  padding: 6rem 2rem;
+  text-align: center;
+  background: var(--dark-bg);
+  overflow: hidden;
+}
+
+.cta-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.cta-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cta-section h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 2rem;
+  color: var(--white);
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==================== Site footer ======================================================= */
+/* Footer */
+/* The dark surface and base text colour for the footer. .site-footer below
+   re-declares padding and wins on source order, same as before the split. */
+.footer {
+  background: var(--dark-bg);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 48px 24px;
+}
+
+.footer-copyright {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ==================== Site Footer (doc item 11) ====================
+   One footer on every page: logo + Email/Office/Connect on the top tier,
+   copyright + Hapimatic byline on a hairline-separated bottom tier. */
+.site-footer {
+  padding: 3.5rem 2rem 1.75rem;
+}
+
+.site-footer-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  /* Email / Office / Connect each centred in an equal third, so the row
+     reads left-centre-right and the whole block is centred on the page. */
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  text-align: center;
+  align-items: start;
+  gap: 2.5rem;
+}
+
+.site-footer-col h3 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-blue);
+  margin-bottom: 0.6rem;
+}
+
+.site-footer-col a, .site-footer-col p {
+  color: var(--gray-10);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.site-footer-col a {
+  text-decoration: none;
+}
+
+.site-footer-col a:hover {
+  color: var(--primary-blue);
+}
+
+.site-footer-bottom {
+  max-width: 1200px;
+  margin: 2.25rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+/* Official white+blue horizontal lockup (vector). The all-white variant
+   disappeared on the dark bar. At 46px tall "SOLID" renders 76px wide,
+   over the guide's 60px screen minimum. */
+.site-footer-brand {
+  height: 46px;
+  width: auto;
+  display: block;
+}
+
+.site-footer-bottom .footer-copyright {
+  margin: 0;
+}
+
+/* The footer's LinkedIn mark. Shared chrome: every page's footer uses it,
+   and index.html reuses it in the contact band. */
+.social-link-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gray-10);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.social-link-inline:hover {
+  color: var(--primary-blue);
+}
+
+.social-link-inline svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* ==================== Accessibility ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .flip-card-inner {
+    transition: none;
+  }
+}
+
+.btn:focus, a:focus {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* ==================== Responsive -- 900px (footer) ====================================== */
+@media (max-width: 900px) {
+  .site-footer {
+    padding: 2.25rem 1.5rem 1.5rem;
+  }
+
+  /* Email and Connect pair up (each is one line); the address spans below. */
+  .site-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+  }
+
+  .site-footer-col--office {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .site-footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+  }
+
+  .site-footer-brand {
+    height: 40px;
+  }
+}
+
+/* ==================== Responsive -- 768px (nav, header, CTA) ======== */
+@media (max-width: 768px) {
+  :target {
+    scroll-margin-top: 5rem;
+  }
+
+  .nav-header {
+    padding: 1rem;
+  }
+
+  .nav-logo img {
+    height: 45px;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #333333;
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 0;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .nav-menu li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 1rem;
+    color: var(--white);
+  }
+
+  .page-header {
+    padding: 4rem 1.5rem 2rem;
+  }
+
+  .cta-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .nav-menu a.nav-highlight {
+    display: block;
+    margin: 0.5rem 1.5rem;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .nav-item-has-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-item-has-menu > a {
+    flex: 1 1 auto;
+  }
+
+  .nav-submenu-toggle {
+    width: 3rem;
+    height: 3rem;
+    color: var(--white);
+  }
+
+  .nav-submenu {
+    position: static;
+    flex: 1 1 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.25);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease, visibility 0.25s ease;
+  }
+
+  /* Touch hover sticks, so the panel must only open from the disclosure button. */
+  .nav-item-has-menu:hover > .nav-submenu, .nav-item-has-menu:focus-within > .nav-submenu {
+    visibility: hidden;
+    max-height: 0;
+    transform: none;
+  }
+
+  .nav-submenu-toggle[aria-expanded="true"] + .nav-submenu {
+    visibility: visible;
+    max-height: 32rem;
+  }
+
+  .nav-menu .nav-submenu a {
+    padding: 0.85rem 1rem;
+    color: var(--white);
+    font-size: 0.8rem;
+  }
+
+  .nav-menu .nav-submenu a:hover, .nav-menu .nav-submenu a.active {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ==================== Responsive -- 480px (page header) ================================= */
+@media (max-width: 480px) {
+  .page-header h1, .page-header h2 {
+    font-size: 2rem;
+  }
+
+  .page-header p {
+    font-size: 1rem;
+  }
+}

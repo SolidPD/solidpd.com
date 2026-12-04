@@ -164,8 +164,61 @@ netlify deploy --dir=. --prod
 | Architecture | Multi-page static HTML (transitioning from single-page) |
 | Build system | Zero-dependency (no npm/build step) |
 | Contact form | Netlify Forms |
-| Labs page | Placeholder (external link TBD) |
-| Styling | Inline CSS in each HTML file |
+| Labs page | Solid Labs sub-brand page; keeps its own nav, light theme and footer |
+| Styling | `css/site.css` for shared chrome + inline `<style>` per page |
+
+### Shared chrome (added 2026-12 with the multipage nav)
+
+`css/site.css` is the single source of truth for anything that must look the
+same on every page: design tokens, reset, typography, skip link, nav (including
+the submenus), buttons, page headers, the CTA band and the site footer.
+`js/nav.js` is the matching behaviour. Both are **LF**, like everything in
+`js/`; only the HTML is CRLF.
+
+- Page-specific CSS stays in that page's `<style>`, which loads *after*
+  `site.css` and therefore wins where the two overlap.
+- **Do not re-add chrome rules to a page.** Before the split, the same 40
+  selectors were defined on several pages with differing bodies, including
+  `:root` itself — that is what this file exists to prevent.
+- `--gray-30` is **`#B2B2B2`** per the brand guide. Five pages had `#B3B3B3`.
+- `labs.html` legitimately overrides `:root`, `body`, `.btn`, `.btn-primary`,
+  `.footer` and `.footer-copyright`. That is intentional, not drift.
+
+### Navigation
+
+`About ▾ (Overview · Solid Labs) | Services ▾ (Overview · 7 disciplines) |
+Work | AGENTIC AI | Contact`
+
+Each Services submenu entry links to a `#slug` on `services.html`; the ids live
+on the seven `.flip-card` elements. `:target { scroll-margin-top }` in
+`site.css` keeps a target clear of the sticky nav — do not replace it with a
+scroll handler, which would not work on a cold page load.
+
+There is deliberately **no Team item** (bios not approved) and no Journal,
+Careers or Industries (no content).
+
+### 🔴 No browser here
+
+`chromium`/`firefox` are **not installed**, and the cached Playwright chromium
+is missing 12 shared libraries (`libatk-1.0`, `libgbm`, `libcairo`, …) with no
+sudo to install them. The Playwright visual-verification rule above cannot be
+followed in this environment — do not claim a change was visually checked.
+
+Verify structurally instead. What the 2026-12 multipage rebuild checked, and
+what is worth re-checking after any chrome change:
+
+1. **Line endings** — bare-LF count per HTML file must not increase. The HTML
+   is CRLF; `index.html` has 29 pre-existing LF-only lines that must stay.
+2. **Link resolution** — every local `href` points at a file that exists, and
+   every `#fragment` at an id that exists on the target page.
+3. **Tag balance** — open/close counts per tag, per file.
+4. **Chrome consistency** — the nav block is byte-identical across pages once
+   `active`/`aria-current` are stripped.
+5. **No lost CSS** — every selector removed from a page is either in
+   `site.css` or deliberately dead. Diff the selector sets; do not eyeball it.
+6. **Classes with no CSS** — classes used in markup but defined in neither
+   `site.css` nor the page. `protected-email` (a JS hook) and the footer's
+   `labs-link` are known, pre-existing, and harmless.
 
 ## Design System
 
@@ -193,7 +246,7 @@ netlify deploy --dir=. --prod
 
 Source mockups in `mockups/` folder (PDF, PPTX, SVG formats). 15-page design specifying:
 - **Pages**: Home, About, Services (flip cards), Work (portfolio), Contact (form), CTA sections
-- **Navigation**: Work | About | Services | Contact | Labs
+- **Navigation** (as mocked; superseded by the 2026-12 nav above): Work | About | Services | Contact | Labs
 - **Interactive elements**: Service cards flip on hover, portfolio items reveal details
 
 ## Planned Page Structure
@@ -231,7 +284,7 @@ Source mockups in `mockups/` folder (PDF, PPTX, SVG formats). 15-page design spe
 | `curl`/`wget` | Installed | Fetch external resources |
 | `jq` | Installed | JSON processing |
 | `unzip` | Installed | Extract PPTX/Office files (ZIP archives) |
-| `chromium`/`firefox` | Installed | Browser testing |
+| `chromium`/`firefox` | ❌ NOT available | See "No browser here" below |
 | `rg` | Installed | ripgrep for fast code search |
 
 **Netlify CLI auth:**
