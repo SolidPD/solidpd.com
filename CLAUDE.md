@@ -186,16 +186,26 @@ the submenus), buttons, page headers, the CTA band and the site footer.
 
 ### Navigation
 
-`About ▾ (Overview · Solid Labs) | Services ▾ (Overview · 7 disciplines) |
-Work | AGENTIC AI | Contact`
+`About ▾ (Overview · Team · Solid Labs) | Services ▾ (Overview · 7 disciplines)
+| Work | AGENTIC AI | Contact`
 
 Each Services submenu entry links to a `#slug` on `services.html`; the ids live
 on the seven `.flip-card` elements. `:target { scroll-margin-top }` in
 `site.css` keeps a target clear of the sticky nav — do not replace it with a
 scroll handler, which would not work on a cold page load.
 
-There is deliberately **no Team item** (bios not approved) and no Journal,
-Careers or Industries (no content).
+`team.html` carries the three bios from Google Doc
+`1mMoSl2geulwK4qoGcK2pkVS9jydJlePmN9dSgxN314o` ("Website Team Bios — Draft v2"),
+in the draft's order: the page intro leads with the engineers on purpose. Full
+bios are `<details>` elements, so the page needs no JS. **Headshots are not
+sourced** — each card shows initials at exactly the size the photo will occupy,
+and the markup carries a commented-out `<img class="member-photo">` showing
+where it goes. Matt Starfield's bio names Hapimatic and links out, per the
+2026-10-17 reversal; the draft doc still predates that and describes the
+platform anonymously.
+
+No Journal, Careers or Industries — there is no content for them, and an empty
+nav item reads worse than no nav item.
 
 ### 🔴 No browser here
 
