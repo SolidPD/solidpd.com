@@ -259,6 +259,36 @@ h4, h5, h6 {
   color: var(--white);
 }
 
+/* ==================== Navigation -- CTA button =========================== */
+/* "Discuss Your Project" is a persistent conversion target rather than a nav
+   link, per the Dec 2026 strategy brief. It also offsets the longer nav.
+   Scoped .nav-menu .nav-cta so it outranks .nav-menu a on specificity, not
+   on source order. Filled brand blue takes --on-primary text: white on
+   #0495F6 is 3.17:1 and fails AA. */
+.nav-menu .nav-cta {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  background: var(--primary-blue);
+  color: var(--on-primary);
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-menu .nav-cta::after {
+  display: none;
+}
+
+.nav-menu .nav-cta:hover,
+.nav-menu .nav-cta:focus-visible {
+  background: var(--white);
+  color: var(--black);
+}
+
 /* ==================== Navigation -- submenus ============================================ */
 /* ==================== Nav submenus (multipage, 2026-12) ====================
    Grouped nav after mistywest.com. The parent stays a real link to its own
@@ -678,6 +708,18 @@ h4, h5, h6 {
     display: block;
     padding: 1rem;
     color: var(--white);
+  }
+
+  .nav-menu .nav-cta {
+    margin: 0.75rem 1rem 0.25rem;
+    padding: 0.9rem 1rem;
+    text-align: center;
+  }
+
+  .nav-menu .nav-cta:hover,
+  .nav-menu .nav-cta:focus-visible {
+    background: var(--white);
+    color: var(--black);
   }
 
   .page-header {
