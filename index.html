@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/site.css">
   <style>
 
+
     /* Hero Section */
     .hero {
       position: relative;
@@ -83,247 +84,6 @@
       color: var(--gray-10);
       margin-bottom: 2rem;
       font-weight: 400;
-    }
-
-    .hero-tagline {
-      font-size: clamp(1.1rem, 2vw, 1.3rem);
-      color: var(--white);
-      max-width: 900px;
-      margin: 0 auto 3rem;
-      line-height: 1.6;
-    }
-
-    /* About Section Styles */
-    .content-section {
-      padding: 4rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-intro {
-      max-width: 900px;
-      margin: 0 auto 3rem;
-    }
-
-    .section-intro h2 {
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      margin-bottom: 2rem;
-      color: var(--white);
-    }
-
-    .section-intro p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--gray-10);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Pillars Grid */
-    .pillars-section {
-      padding: 6rem 2rem;
-      background: var(--black);
-    }
-
-    .pillars-section h2 {
-      text-align: center;
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 4rem;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.3em;
-    }
-
-    .solid-text-inline {
-      color: var(--primary-yellow);
-      font-weight: 700;
-    }
-
-    .pillars-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3rem;
-    }
-
-    .pillar-card {
-      background: var(--dark-bg);
-      border-radius: 8px;
-      padding: 2.5rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pillar-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: transparent;
-      transition: background 0.3s ease;
-    }
-
-    .pillar-card.accent::before {
-      background: var(--primary-yellow);
-    }
-
-    .pillar-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 30px rgba(4, 149, 246, 0.15);
-    }
-
-
-    .pillar-card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-      color: var(--white);
-    }
-
-    .pillar-card p {
-      font-size: 1rem;
-      line-height: 1.7;
-      color: var(--gray-10);
-    }
-
-    .services-section {
-      padding: 4rem 2rem 6rem;
-      background: var(--black);
-    }
-
-    .services-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2.5rem;
-    }
-
-    /* Flip Card Container */
-    .flip-card {
-      perspective: 1000px;
-      height: 350px;
-      cursor: pointer;
-      overflow: visible;
-    }
-
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.6s;
-      transform-style: preserve-3d;
-    }
-
-    /* Only apply hover effect on devices that support hover (not touch) */
-    @media (hover: hover) {
-      .flip-card:hover .flip-card-inner {
-        transform: rotateY(180deg);
-      }
-    }
-
-    /* Click/tap toggle works on all devices */
-    .flip-card.flipped .flip-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-card-front,
-    .flip-card-back {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 8px;
-      padding: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      /* Ensure backface-visibility works with children */
-      transform-style: flat;
-    }
-
-    .flip-card-front {
-      background: var(--gray-10);
-      color: var(--black);
-      align-items: center;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .flip-card-front-image {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .flip-card-front::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      z-index: 1;
-    }
-
-    .flip-card-front h3 {
-      position: relative;
-      z-index: 2;
-      font-family: "Quicksand", sans-serif;
-      font-size: 1.5rem;
-      color: #FFFFFF;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9);
-      font-weight: 600;
-    }
-
-    .flip-card-back {
-      background: var(--dark-bg);
-      color: var(--white);
-      transform: rotateY(180deg);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .flip-card-back h3 {
-      font-size: 1.3rem;
-      color: var(--primary-blue);
-      margin-bottom: 1rem;
-    }
-
-    .flip-card-back ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .flip-card-back li {
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: var(--gray-10);
-      padding-left: 1.5rem;
-      position: relative;
-      margin-bottom: 0.5rem;
-    }
-
-    .flip-card-back li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      color: var(--primary-blue);
-      font-weight: bold;
-      font-size: 1.2rem;
     }
 
     /* Work Section Styles */
@@ -461,245 +221,6 @@
       opacity: 1;
     }
 
-    /* Contact Section Styles */
-    .contact-section {
-      padding: 4rem 2rem 6rem;
-      background: var(--black);
-    }
-
-    /* Contact Section with Background Image */
-    .contact-section-with-bg {
-      position: relative;
-      padding: 5rem 2rem 2.5rem;
-      overflow: hidden;
-    }
-
-    .contact-background {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-
-    .contact-background img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.15;
-    }
-
-    .contact-content {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .contact-headline {
-      font-family: "Quicksand", sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-align: center;
-      color: var(--white);
-      margin-bottom: 3rem;
-    }
-
-    .contact-section-with-bg .contact-container {
-      display: block;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .contact-section-with-bg .contact-form {
-      background: rgba(26, 26, 26, 0.95);
-      padding: 2.5rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 2rem;
-    }
-
-    .schedule-link {
-      text-align: center;
-      margin-top: 1.5rem;
-      color: var(--gray-10);
-      font-size: 0.95rem;
-    }
-
-    .schedule-link a {
-      color: var(--primary-blue);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .schedule-link a:hover {
-      text-decoration: underline;
-    }
-
-    /* Compact Contact Info */
-    .contact-info-compact {
-      margin-top: 2rem;
-    }
-
-    .contact-info-compact .info-row {
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-      text-align: center;
-    }
-
-    .contact-info-compact .info-item {
-      margin-bottom: 0;
-    }
-
-    .contact-info-compact .info-item h3 {
-      font-size: 0.85rem;
-      margin-bottom: 0.5rem;
-      color: var(--primary-blue);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .contact-info-compact .info-item a,
-    .contact-info-compact .info-item p {
-      color: var(--gray-10);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    .contact-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-    }
-
-    /* Form Styles */
-    .contact-form {
-      background: var(--dark-bg);
-      padding: 3rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .contact-form h2 {
-      font-size: 1.8rem;
-      margin-bottom: 2rem;
-      color: var(--white);
-    }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: var(--gray-10);
-      font-size: 0.95rem;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.875rem;
-      background: var(--black);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-      color: var(--white);
-      font-family: "DM Sans", sans-serif;
-      font-size: 1rem;
-      transition: border-color 0.3s ease;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary-blue);
-    }
-
-    .form-group textarea {
-      min-height: 150px;
-      resize: vertical;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 1rem 2rem;
-      background: var(--primary-blue);
-      color: var(--on-primary);
-      border: 2px solid var(--primary-blue);
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 1rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .submit-btn:hover {
-      background: transparent;
-      /* background drops out on hover, so the dark fill text must go white */
-      color: var(--white);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px rgba(4, 149, 246, 0.3);
-    }
-
-    .submit-btn:focus {
-      outline: 2px solid var(--primary-blue);
-      outline-offset: 2px;
-    }
-
-    /* Contact Info */
-    .contact-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      padding-top: 3rem;
-    }
-
-    .contact-info h2 {
-      font-size: 1.8rem;
-      margin-bottom: 2rem;
-      color: var(--white);
-    }
-
-    .contact-info > p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--gray-10);
-      margin-bottom: 2rem;
-    }
-
-    .info-item {
-      margin-bottom: 2rem;
-    }
-
-    .info-item h3 {
-      font-size: 1rem;
-      margin-bottom: 0.75rem;
-      color: var(--primary-blue);
-    }
-
-    .info-item a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 1rem;
-      transition: color 0.3s ease;
-      display: block;
-    }
-
-    .info-item a:hover {
-      color: var(--primary-blue);
-    }
-
     .info-item .labs-link {
       color: var(--primary-blue);
       text-decoration: underline;
@@ -710,109 +231,8 @@
       color: var(--white);
     }
 
-    .info-item p {
-      color: var(--gray-10);
-      font-size: 1rem;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .contact-section .social-links {
-      display: flex;
-      gap: 1rem;
-      margin-top: 0;
-    }
-
-    .contact-section .social-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 50px;
-      height: 50px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      transition: all 0.3s ease;
-    }
-
-    .contact-section .social-links a:hover {
-      background: var(--primary-blue);
-      transform: translateY(-2px);
-    }
-
-    .contact-section .social-links svg {
-      width: 24px;
-      height: 24px;
-      fill: var(--white);
-    }
-
-    /* Honeypot (spam protection) */
-    .honeypot {
-      display: none;
-    }
-
-    /* Form States */
-    .form-status {
-      padding: 1rem 1.25rem;
-      border-radius: 6px;
-      margin-bottom: 1.5rem;
-      display: none;
-    }
-
-    .form-status.success {
-      display: block;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #86efac;
-    }
-
-    .form-status.error {
-      display: block;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-    }
-
-    .form-status h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      text-transform: none;
-      letter-spacing: normal;
-    }
-
-    .form-status p {
-      margin: 0;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    /* Loading State */
-    .submit-btn.loading {
-      position: relative;
-      color: transparent;
-      pointer-events: none;
-    }
-
-    .submit-btn.loading::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 20px;
-      height: 20px;
-      margin: -10px 0 0 -10px;
-      border: 2px solid var(--white);
-      border-top-color: transparent;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
     @keyframes spin {
       to { transform: rotate(360deg); }
-    }
-
-    /* Hide form when success */
-    .contact-form.submitted form {
-      display: none;
     }
 
     .cta-section h2 {
@@ -845,37 +265,6 @@
 
       .hero {
         min-height: 70vh;
-      }
-
-      .content-section {
-        padding: 3rem 1.5rem;
-      }
-
-      .pillars-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .pillars-section {
-        padding: 4rem 1.5rem;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .flip-card {
-        height: 340px;
-      }
-
-      /* Ensure front title doesn't show through when flipped on mobile */
-      .flip-card.flipped .flip-card-front h3 {
-        visibility: hidden;
-      }
-
-      .services-section {
-        padding: 3rem 1.5rem 4rem;
       }
 
       .portfolio-section {
@@ -913,28 +302,6 @@
       .client-logo {
         scroll-snap-align: center;
       }
-
-      .contact-section {
-        padding: 3rem 1.5rem 2rem;
-      }
-
-      .contact-container {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-
-      .contact-form {
-        padding: 2rem;
-      }
-
-      .contact-info-compact .info-row {
-        flex-direction: column;
-        gap: 1.5rem;
-      }
-
-      .contact-section .social-links {
-        justify-content: center;
-      }
     }
 
     @media (max-width: 480px) {
@@ -949,42 +316,6 @@
 
       .hero-subhead {
         font-size: 0.95rem;
-      }
-
-      .hero-tagline {
-        font-size: 1rem;
-      }
-
-      .section-intro p {
-        font-size: 1rem;
-      }
-
-      .pillar-card {
-        padding: 2rem;
-      }
-
-      .flip-card {
-        height: 380px;
-      }
-
-      .flip-card-front,
-      .flip-card-back {
-        padding: 1.5rem;
-      }
-
-      .flip-card-front h3 {
-        font-size: 1.3rem;
-      }
-
-      .flip-card-back h3 {
-        font-size: 1.1rem;
-        margin-bottom: 0.75rem;
-      }
-
-      .flip-card-back li {
-        font-size: 0.9rem;
-        line-height: 1.65;
-        margin-bottom: 0.375rem;
       }
 
       .portfolio-overlay {
@@ -1003,26 +334,6 @@
         gap: 1.5rem;
         padding: 1rem 1.5rem;
       }
-
-      .contact-form {
-        padding: 1.5rem;
-      }
-
-      .contact-form h2,
-      .contact-info h2 {
-        font-size: 1.5rem;
-      }
-    }
-
-    /* Remove focus outline on mouse click, preserve for keyboard navigation */
-    .flip-card:focus {
-      outline: none;
-    }
-
-    .flip-card:focus-visible {
-      outline: 2px solid var(--primary-blue);
-      outline-offset: 4px;
-      border-radius: 8px;
     }
 
     .portfolio-item:focus {
@@ -1063,49 +374,12 @@
       color: var(--primary-yellow);
       margin-bottom: 1rem;
     }
-    .bridge-title {
-      font-family: "Quicksand", sans-serif;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      line-height: 1.2;
-      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-      color: var(--white);
-      margin-bottom: 1.5rem;
-    }
     .bridge-lead {
       color: var(--gray-10);
       font-size: 1.1rem;
       line-height: 1.7;
       margin-bottom: 1.25rem;
       max-width: 56ch;
-    }
-    .bridge-loop {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 1.75rem 0 2.25rem;
-    }
-    .bridge-loop span {
-      font-family: "Quicksand", sans-serif;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.8rem;
-      color: var(--white);
-      background: var(--black);
-      border: 1px solid rgba(4, 149, 246, 0.45);
-      border-radius: 6px;
-      padding: 0.55rem 0.9rem;
-    }
-    .bridge-loop .arrow,
-    .bridge-loop .repeat {
-      background: none;
-      border: none;
-      padding: 0 0.1rem;
-      color: var(--primary-blue);
-      font-size: 1.1rem;
     }
     .bridge-ctas { display: flex; flex-wrap: wrap; gap: 1rem; }
     /* Repo link lives here now the footer byline is gone — that byline held the
@@ -1221,19 +495,212 @@
     .bridge-window .pcbg .hole { fill: #14062b; stroke: #cfd3d6; stroke-width: 1.1; }
     .bridge-window .pcbg .silk { font: 700 6.5px var(--hb-mono); fill: rgba(255, 255, 255, 0.8); }
     .bridge-window .pcbg .led { fill: #5ae6ab; }
-    /* With an odd number of service tiles the last one would sit against
-       the left edge of the 2-column grid; span the row and centre it so it
-       stays the same width as the others. */
-    .services-grid > .flip-card:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-      width: calc(50% - 1.25rem);
-      margin-inline: auto;
+
+    /* ---- Homepage sections (Dec 2026 rewrite) ---- */
+    .home-section {
+      padding: 4.5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    @media (max-width: 768px) {
-      .services-grid > .flip-card:last-child:nth-child(odd) {
-        width: auto;
+
+    .home-section > h2 {
+      max-width: 900px;
+      margin-bottom: 1.25rem;
+    }
+
+    .home-lead {
+      max-width: 860px;
+      color: var(--gray-10);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      color: var(--primary-blue);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .home-link::after {
+      content: ' \2192';
+    }
+
+    .home-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Three ways clients arrive. The brief treats these as the primary
+       routing device, ahead of the discipline list. */
+    .needs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .need-card {
+      background: var(--dark-bg);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .need-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary-blue);
+    }
+
+    .need-card h3 {
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .need-card p {
+      color: var(--gray-10);
+      line-height: 1.7;
+    }
+
+    .home-closing {
+      margin-top: 2rem;
+      color: var(--gray-10);
+      line-height: 1.8;
+    }
+
+    /* The engineer-directed loop, spelled out rather than compressed into
+       four verbs, because engineer direction is the point. */
+    .loop-steps {
+      list-style: none;
+      counter-reset: loopstep;
+      margin: 2rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .loop-steps li {
+      counter-increment: loopstep;
+      position: relative;
+      padding-left: 2.75rem;
+      color: var(--gray-10);
+      line-height: 1.7;
+    }
+
+    .loop-steps li::before {
+      content: counter(loopstep);
+      position: absolute;
+      left: 0;
+      top: -0.1rem;
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      background: var(--primary-blue);
+      color: var(--on-primary);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proof-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--primary-blue);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .metric-value {
+      font-family: "Quicksand", sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .metric p {
+      color: var(--gray-10);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* The brief is firm that conditions travel with the numbers. */
+    .metric-note {
+      margin-top: 1.25rem;
+      color: var(--gray-30);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .metric-note a {
+      color: var(--primary-blue);
+    }
+
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .capability-card {
+      display: block;
+      background: var(--dark-bg);
+      border-radius: 8px;
+      padding: 1.5rem;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .capability-card:hover {
+      background: var(--primary-blue);
+      color: var(--on-primary);
+    }
+
+    @media (max-width: 900px) {
+      .needs-grid,
+      .proof-metrics {
+        grid-template-columns: 1fr;
       }
-    }</style>
+
+      .capability-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .home-section {
+        padding: 3rem 1.5rem;
+      }
+
+      .capability-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -1279,8 +746,7 @@
   </nav>
 
   <main id="main-content">
-    <!-- ==================== HOME SECTION ==================== -->
-    <section id="home" class="hero">
+    <section class="hero">
       <div class="hero-background">
         <picture>
           <source srcset="images/assets/Hero Image Whiteboard-xlarge.webp 2560w,
@@ -1302,85 +768,135 @@
         </picture>
       </div>
       <div class="hero-content">
-        <h1><span class="text-highlight">Hardware</span> from Concept to Commercialization</h1>
-        <p class="hero-subhead">Deep Research • Time-Tested Strategy • Thoughtful Design • Systematic Engineering</p>
-        <p class="hero-tagline">Product design that ships, for companies building the future of hardware.</p>
+        <h1>Solve the hard problems in hardware.</h1>
+        <p class="hero-subhead">
+          Solid Product Design is a small team of experienced designers and engineers
+          helping ambitious companies develop better hardware products. We bring
+          first-principles strategy, thoughtful design, engineering judgment, and
+          AI-enabled execution to the challenges that matter most.
+        </p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn btn-primary">Let's Build Together</a>
-          <a href="agentic.html" class="btn btn-ghost">AI at the Bench &rarr;</a>
+          <a href="contact.html" class="btn btn-primary">Discuss Your Project</a>
+          <a href="work.html" class="btn btn-ghost">See Our Work</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ABOUT SECTION ==================== -->
-    <section id="about" class="content-section">
-      <div class="section-intro">
-        <h2>Flexible Expertise to Solve Your Hardware Challenges</h2>
-        <p>
-          Hardware development is a game of constraints.
-        </p>
-        <p>
-          When your internal team hits their bandwidth limit, or a gap in expertise stalls your progress, you have a choice. You can spend months hiring for a permanent role you may not need next year, or you can bring in seasoned talent that is ready to ship today.
-        </p>
-        <p>
-          We provide the fresh perspective and technical depth required to move a product from the bench to the shelf. From industrial design to complex electrical and mechanical engineering, we offer the critical expertise you need without the long-term burden.
-        </p>
-        <p>
-          We don't just solve your technical issues. We restore your ability to move forward with speed and confidence.
-        </p>
-      </div>
-    </section>
-
-    <!-- Pillars Section -->
-    <section class="pillars-section">
-      <h2>The <span class="solid-text-inline">SOLID</span> Difference</h2>
-      <div class="pillars-grid">
-        <div class="pillar-card accent">
-          <h3>Evidence-Based Development</h3>
-          <p>
-            Our work is guided by data - from testing and user feedback, not assumptions. We minimize risk by validating key design choices throughout the development process.
-          </p>
+    <section class="home-section">
+      <h2>We meet you where you are</h2>
+      <p class="home-lead">
+        You might be developing an entirely new product, adding a feature to an existing
+        one, or trying to solve an engineering problem that has stalled your team.
+        Whatever the starting point, the goal is the same: find the right path forward
+        and execute it well.
+      </p>
+      <div class="needs-grid">
+        <div class="need-card">
+          <h3>Develop something new.</h3>
+          <p>Define the opportunity, uncover the critical risks, and turn a product concept into working hardware.</p>
         </div>
-
-        <div class="pillar-card accent">
-          <h3>Small, Expert Team</h3>
-          <p>
-            We've built a team of senior engineers and designers who have helped scores of clients succeed. Our low overhead, direct access approach lets you work directly with the talent you need to solve problems.
-          </p>
+        <div class="need-card">
+          <h3>Make a product better.</h3>
+          <p>Bring focused expertise to a new feature, performance target, or design improvement.</p>
         </div>
-
-        <div class="pillar-card accent">
-          <h3>Deep Engagement</h3>
-          <p>
-            We go deep with our projects, investing in understanding before execution. That upfront clarity ensures our work is grounded in reality and built to withstand rigorous review and real-world testing.
-          </p>
-        </div>
-
-        <div class="pillar-card accent">
-          <h3>Startup DNA</h3>
-          <p>
-            Our fast, agile approach was honed through years of collaboration with clients on the cutting edge of hardware innovation. We're about making maximum impact with minimal overhead and zero corporate bureaucracy.
-          </p>
+        <div class="need-card">
+          <h3>Solve a difficult technical problem.</h3>
+          <p>Untangle inherited designs, uncover elusive bugs, and get a stalled project moving again.</p>
         </div>
       </div>
+      <p class="home-closing">
+        We work particularly well with growing hardware startups and established teams
+        pursuing new technology and products.
+      </p>
+      <a href="services.html" class="home-link">Explore our services</a>
     </section>
 
-    <!-- ==================== AGENTIC AI BRIDGE SECTION (prototype 2026-10) ==================== -->
-    <section id="agentic" class="bridge-section" aria-labelledby="bridge-title">
+    <section class="home-section">
+      <h2>We start with questions, not assumptions</h2>
+      <p class="home-lead">
+        Hardware development is full of uncertainty. What does the user actually need?
+        Which technical approach will work? What will make the biggest difference to the
+        product?
+      </p>
+      <p class="home-lead">
+        We don&rsquo;t assume that we or our clients already know the answers. We bring the
+        experience to ask better questions, the judgment to identify the most important
+        unknowns, and the tools to test them. We let customer feedback, physical
+        measurements, and real-world testing shape the decisions we make together.
+      </p>
+      <p class="home-lead">
+        Our development plans are built around the realities of your project, not a
+        prescribed sequence of activities.
+      </p>
+      <a href="approach.html" class="home-link">Explore our approach</a>
+    </section>
+
+    <section class="home-section">
+      <h2>A small team, by design</h2>
+      <p class="home-lead">
+        We believe excellent products come from people who care deeply about their craft.
+        We&rsquo;ve deliberately built a focused team of experienced designers and engineers
+        who work closely together and take pride in the quality of their work.
+      </p>
+      <p class="home-lead">
+        You get direct access to the people doing the work, thoughtful recommendations
+        grounded in experience, and a partner willing to question the plan when the
+        evidence points in a better direction.
+      </p>
+      <p class="home-lead">
+        Years of working alongside hardware founders, including technical due diligence
+        for NextFab Ventures, have taught us to see the technical decisions in the context
+        of the product and business they support.
+      </p>
+      <a href="team.html" class="home-link">Meet Solid</a>
+    </section>
+
+    <section class="bridge-section" aria-labelledby="bridge-title">
       <div class="bridge-inner">
         <div class="bridge-copy">
-          <p class="bridge-eyebrow">Agentic Hardware Development</p>
-          <h2 id="bridge-title" class="bridge-title">AI Agents at a <span class="text-highlight">Real</span> Test Bench</h2>
-          <p class="bridge-lead">We put AI agents inside the develop-test loop. They write firmware, flash it to the hardware, drive instruments in the lab, read back real measurements, and repeat, around the clock, with a senior engineer in command.</p>
-          <p class="bridge-lead">Firmware problems that used to consume weeks get found, fixed, and verified in days, with every claim backed by a measurement and approved by an engineer.</p>
-          <div class="bridge-loop" aria-label="The closed loop: write, flash, measure, analyze, repeat">
-            <span>Write</span><span class="arrow" aria-hidden="true">&rarr;</span><span>Flash</span><span class="arrow" aria-hidden="true">&rarr;</span><span>Measure</span><span class="arrow" aria-hidden="true">&rarr;</span><span>Analyze</span><span class="repeat" aria-hidden="true">&#8635;</span>
+          <p class="bridge-eyebrow">AI-Enabled Engineering</p>
+          <h2 id="bridge-title">AI-enabled engineering. Verified on real hardware.</h2>
+          <p class="bridge-lead">
+            We have built a system that brings AI agents into our engineering process,
+            including the physical development and testing loop. Our engineers define
+            objectives, establish constraints, guide work, and evaluate the results.
+            Agents can investigate problems, develop firmware, and run tests on
+            instrumented hardware, enabling much more work to happen between engineering
+            decisions.
+          </p>
+          <p class="bridge-lead">
+            This is not just code generation. It is engineering informed by real
+            measurements, with experienced engineers accountable for the result.
+          </p>
+          <ol class="loop-steps">
+            <li>Engineer defines the objective and test criteria</li>
+            <li>Agent investigates and implements</li>
+            <li>Physical hardware is exercised and measured</li>
+            <li>Evidence is evaluated</li>
+            <li>Engineer directs or approves the next step</li>
+          </ol>
+          <div class="proof-metrics">
+            <div class="metric">
+              <p class="metric-value">138.09 &rarr; 1.20 mA</p>
+              <p>Measured sleep current in a portable audio device, after engineering changes that included a new microcontroller and sleep firmware.</p>
+            </div>
+            <div class="metric">
+              <p class="metric-value">55.6 &rarr; 13.5 mA</p>
+              <p>Measured average current on an ESP32 Wi-Fi example, after its bugs were addressed and the firmware further optimized. An internal study on our own bench, not client work.</p>
+            </div>
           </div>
+          <p class="metric-note">
+            Both figures were measured on specific hardware under stated conditions and
+            are not general savings estimates. Full conditions and method are in the
+            <a href="https://hapimatic.com/case-studies" target="_blank" rel="noopener">Hapimatic case studies</a>.
+          </p>
           <div class="bridge-ctas">
-            <a href="agentic.html" class="btn btn-primary">Explore Agentic AI</a>
-            <a href="https://hapimatic.com/" target="_blank" rel="noopener" class="btn btn-ghost">Hapimatic.com &nearr;</a>
+            <a href="agentic.html" class="btn btn-primary">See AI-Enabled Engineering in Action</a>
           </div>
-          <p class="bridge-repo">Open source &mdash; <a href="https://github.com/SolidPD/hapimatic-core" target="_blank" rel="noopener">github.com/SolidPD/hapimatic-core &nearr;</a></p>
+          <p class="bridge-repo">
+            Our open-source agent platform &mdash;
+            <a href="https://github.com/SolidPD/hapimatic-core" target="_blank" rel="noopener">github.com/SolidPD/hapimatic-core</a> &nearr;
+          </p>
         </div>
         <a class="bridge-window" href="https://hapimatic.com/hosted/hardware-bench" target="_blank" rel="noopener" aria-label="Hapimatic Hardware Bench, opens hapimatic.com in a new tab">
           <div class="bridge-window-bar">
@@ -1421,159 +937,30 @@
       </div>
     </section>
 
-    <!-- ==================== SERVICES SECTION ==================== -->
-    <section id="services" class="page-header">
-      <h2>End-to-End Hardware Product Development</h2>
-      <p>
-        From crafting a comprehensive development strategy to scaling to pilot production and beyond, we provide the
-        complete range of expertise needed to transform your hardware concept into a successful commercial product.
+    <section class="home-section">
+      <h2>Hardware development expertise</h2>
+      <p class="home-lead">
+        From an initial product strategy to design, engineering, validation and
+        preparation for manufacturing, we bring the capabilities required to move a
+        hardware project forward. Engage us across the development of a product or on a
+        specific challenge.
       </p>
-    </section>
-
-    <section class="services-section">
-      <div class="services-grid">
-        <!-- Card 1: Research & Strategy -->
-        <div class="flip-card" tabindex="0" role="button" aria-label="Research & Strategy service details">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/assets/Other Images/optimized/research-strategy.jpg" alt="" class="flip-card-front-image" loading="lazy" width="1200" height="800" />
-              <h3>Research & Strategy</h3>
-            </div>
-            <div class="flip-card-back">
-              <h3>Research & Strategy</h3>
-              <ul>
-                <li>Market analysis</li>
-                <li>Risk identification & prioritization</li>
-                <li>Product roadmap development</li>
-                <li>Technical feasibility evaluation</li>
-                <li>User research</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: Industrial Design -->
-        <div class="flip-card" tabindex="0" role="button" aria-label="Industrial Design service details">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/assets/Other Images/optimized/design.jpg" alt="" class="flip-card-front-image" loading="lazy" width="1200" height="900" />
-              <h3>Industrial Design</h3>
-            </div>
-            <div class="flip-card-back">
-              <h3>Industrial Design</h3>
-              <ul>
-                <li>Concept ideation and generation</li>
-                <li>User journey mapping and storyboarding</li>
-                <li>Form factor development</li>
-                <li>CMF (Color, Material, Finish) design</li>
-                <li>Hardware UI/UX</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Mechanical Engineering -->
-        <div class="flip-card" tabindex="0" role="button" aria-label="Mechanical Engineering service details">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/assets/Other Images/optimized/mechanical-engineering.jpg" alt="" class="flip-card-front-image" loading="lazy" width="1200" height="675" />
-              <h3>Mechanical Engineering</h3>
-            </div>
-            <div class="flip-card-back">
-              <h3>Mechanical Engineering</h3>
-              <ul>
-                <li>Computer Aided Design (CAD)</li>
-                <li>Electromechanical system design</li>
-                <li>Part fabrication and sourcing</li>
-                <li>Prototype assembly</li>
-                <li>Enclosure and housing design</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Electrical Engineering -->
-        <div class="flip-card" tabindex="0" role="button" aria-label="Electrical Engineering service details">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/assets/Other Images/optimized/electrical-engineering.jpg" alt="" class="flip-card-front-image" loading="lazy" width="1200" height="632" />
-              <h3>Electrical Engineering</h3>
-            </div>
-            <div class="flip-card-back">
-              <h3>Electrical Engineering</h3>
-              <ul>
-                <li>Electrical system architecture design</li>
-                <li>Component research and selection</li>
-                <li>Breadboard prototyping</li>
-                <li>Firmware development</li>
-                <li>PCB design</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5: Firmware & Embedded Software -->
-        <div class="flip-card" tabindex="0" role="button" aria-label="Firmware & Embedded Software service details">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/assets/Other Images/optimized/firmware.jpg" alt="" class="flip-card-front-image" loading="lazy" width="1200" height="670" />
-              <h3>Firmware &amp; Embedded Software</h3>
-            </div>
-            <div class="flip-card-back">
-              <h3>Firmware &amp; Embedded Software</h3>
-              <ul>
-                <li>Board bring-up, drivers, and device firmware</li>
-                <li>Power optimization, with battery life verified on the device</li>
-                <li>Protocol, connectivity, and sensor integration</li>
-                <li>Hardware-in-the-loop regression testing on our agentic test cells</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <!-- Card 6: Prototyping & Testing -->
-        <div class="flip-card" tabindex="0" role="button" aria-label="Prototyping & Testing service details">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/assets/Other Images/optimized/laminitis-knolled.jpg" alt="" class="flip-card-front-image" loading="lazy" width="1200" height="900" />
-              <h3>Prototyping & Testing</h3>
-            </div>
-            <div class="flip-card-back">
-              <h3>Prototyping & Testing</h3>
-              <ul>
-                <li>Alpha and Beta prototype assembly</li>
-                <li>Test plan development</li>
-                <li>User validation studies</li>
-                <li>Prototype analysis and iteration</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 7: Manufacturing Preparation -->
-        <div class="flip-card" tabindex="0" role="button" aria-label="Manufacturing Preparation service details">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/assets/Other Images/optimized/manufacturing.jpg" alt="" class="flip-card-front-image" loading="lazy" width="900" height="1200" />
-              <h3>Manufacturing Preparation</h3>
-            </div>
-            <div class="flip-card-back">
-              <h3>Manufacturing Preparation</h3>
-              <ul>
-                <li>Design for Manufacturability and Assembly (DFM/DFA)</li>
-                <li>Supply chain development</li>
-                <li>Certification and compliance support</li>
-                <li>In-house pilot production</li>
-                <li>Full-scale manufacturing support</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      <div class="capability-grid">
+        <a href="services.html#research-strategy" class="capability-card">Research &amp; Strategy</a>
+        <a href="services.html#industrial-design" class="capability-card">Industrial Design</a>
+        <a href="services.html#mechanical-engineering" class="capability-card">Mechanical Engineering</a>
+        <a href="services.html#electrical-engineering" class="capability-card">Electrical Engineering</a>
+        <a href="services.html#firmware-embedded" class="capability-card">Firmware &amp; Embedded Software</a>
+        <a href="services.html#prototyping-testing" class="capability-card">Prototyping &amp; Testing</a>
+        <a href="services.html#manufacturing-preparation" class="capability-card">Manufacturing Preparation</a>
       </div>
     </section>
 
-    <!-- ==================== WORK SECTION ==================== -->
-    <section id="work" class="page-header">
-      <h2>Our Work</h2>
+    <section class="home-section">
+      <h2>Work that demonstrates the difference</h2>
+      <p class="home-lead">
+        A selection of the products we have helped bring into the world.
+      </p>
     </section>
 
     <section class="portfolio-section">
@@ -1590,7 +977,6 @@
             <p>Wearable sensor system for equine laminitis research, enabling continuous monitoring in field conditions.</p>
           </div>
         </div>
-
         <!-- Project 2: Neuralert -->
         <div class="portfolio-item" tabindex="0">
           <picture>
@@ -1603,7 +989,6 @@
             <p>Clinical-grade wearable device for early stroke detection, integrating advanced sensors and real-time analytics.</p>
           </div>
         </div>
-
         <!-- Project 3: Hala Systems IoT Switch -->
         <div class="portfolio-item" tabindex="0">
           <img src="images/placeholders/project-industrial-enclosures.png" alt="Hardened IoT switch" width="1024" height="485" loading="lazy" />
@@ -1613,7 +998,6 @@
             <p>Ruggedized IoT device for critical infrastructure, designed for extreme environments and reliable connectivity.</p>
           </div>
         </div>
-
         <!-- Project 4: UroGenie -->
         <div class="portfolio-item" tabindex="0">
           <picture>
@@ -1626,23 +1010,13 @@
             <p>Home diagnostic device for urinary health monitoring, combining medical accuracy with user-friendly design.</p>
           </div>
         </div>
-
-        <!-- Project 5: Vagus Nerve Stimulation -->
-        <div class="portfolio-item" tabindex="0">
-          <picture>
-            <source srcset="images/assets/optimized/our-work-mindvybe.webp" type="image/webp">
-            <img src="images/assets/optimized/our-work-mindvybe.png" alt="Vagus nerve stimulation device" width="832" height="1147" loading="lazy" />
-          </picture>
-          <div class="portfolio-overlay">
-            <span class="client">MINDVYBE</span>
-            <h3>Vagus Nerve Stimulation Device</h3>
-            <p>Multi-mode vagus nerve stimulation device blending precision electronics and user-centered design to help balance the nervous system and promote overall well-being.</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Client Logos Section -->
+    <section class="home-section">
+      <a href="work.html" class="home-link">See all our work</a>
+    </section>
+
     <section class="clients-section">
       <h2>Our Clients</h2>
       <div class="clients-grid">
@@ -1673,57 +1047,25 @@
       </div>
     </section>
 
-    <!-- ==================== CONTACT SECTION ==================== -->
-    <section id="contact" class="contact-section contact-section-with-bg">
-      <div class="contact-background">
+    <section class="cta-section">
+      <div class="cta-background">
         <img src="images/assets/Let_s Build Something Extraordinary Image - Rezzi.jpg" alt="Engineering workspace" width="1400" height="788" loading="lazy" />
       </div>
-      <div class="contact-content">
-        <h2 class="contact-headline">Let's Build Something Extraordinary Together</h2>
-        <div class="contact-container">
-          <!-- Contact Form (Primary CTA) -->
-          <div class="contact-form" id="contact-form-container">
-            <div id="form-status" class="form-status" role="alert" aria-live="polite"></div>
-            <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-              <input type="hidden" name="form-name" value="contact" />
-              <p class="honeypot">
-                <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-              </p>
-
-              <div class="form-group">
-                <label for="name">Name *</label>
-                <input type="text" id="name" name="name" required aria-required="true" />
-              </div>
-
-              <div class="form-group">
-                <label for="email">Email *</label>
-                <input type="email" id="email" name="email" required aria-required="true" />
-              </div>
-
-              <div class="form-group">
-                <label for="company">Company</label>
-                <input type="text" id="company" name="company" />
-              </div>
-
-              <div class="form-group">
-                <label for="message">Message *</label>
-                <textarea id="message" name="message" required aria-required="true"></textarea>
-              </div>
-
-              <button type="submit" class="submit-btn">Send Message</button>
-            </form>
-            <p class="schedule-link">
-              Or <a href="https://calendar.app.google/8KWMbY5n79jBBe4U9" target="_blank" rel="noopener">schedule a call</a> to discuss your project
-            </p>
-          </div>
-
+      <div class="cta-content">
+        <h2>What are you trying to solve?</h2>
+        <p class="home-lead">
+          Tell us what you&rsquo;re building, what&rsquo;s keeping you from moving forward, or what
+          you&rsquo;d like to improve. We&rsquo;ll explore whether we&rsquo;re the right partner and what a
+          sensible next step might look like.
+        </p>
+        <div class="cta-buttons">
+          <a href="https://calendar.app.google/8KWMbY5n79jBBe4U9" target="_blank" rel="noopener" class="btn btn-primary">Schedule a Conversation</a>
+          <a href="contact.html" class="btn btn-secondary">Send a Message</a>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
   <footer class="footer site-footer">
     <div class="site-footer-main">
       <div class="site-footer-col">
@@ -1752,103 +1094,5 @@
 
   <script src="js/email-protection.js"></script>
   <script src="js/nav.js"></script>
-  <script>
-
-    // Flip card accessibility - toggle on click and Enter/Space key
-    document.querySelectorAll('.flip-card').forEach(card => {
-      card.addEventListener('click', () => {
-        card.classList.toggle('flipped');
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          card.classList.toggle('flipped');
-        }
-      });
-    });
-
-    // Contact Form Handling
-    const contactForm = document.getElementById('contact-form');
-    const formContainer = document.getElementById('contact-form-container');
-    const formStatus = document.getElementById('form-status');
-    const submitBtn = contactForm.querySelector('.submit-btn');
-
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      // Show loading state
-      submitBtn.classList.add('loading');
-      submitBtn.disabled = true;
-      formStatus.className = 'form-status';
-      formStatus.innerHTML = '';
-
-      try {
-        const formData = new FormData(contactForm);
-
-        const response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(formData).toString()
-        });
-
-        if (response.ok) {
-          // Success
-          formStatus.className = 'form-status success';
-          formStatus.innerHTML = `
-            <h3>Message Sent</h3>
-            <p>Thank you for your interest in Solid Product Design. We'll be in touch within 2 business days to discuss next steps.</p>
-          `;
-          formContainer.classList.add('submitted');
-
-          // Scroll to status message
-          formStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          throw new Error('Form submission failed');
-        }
-      } catch (error) {
-        // Error
-        formStatus.className = 'form-status error';
-        const contactEmail = 'hello' + '@' + 'solidpd.com';
-        formStatus.innerHTML = `
-          <h3>Something went wrong</h3>
-          <p>We couldn't send your message. Please try again, or email us directly at <a href="mailto:${contactEmail}" style="color: inherit; text-decoration: underline;">${contactEmail}</a>.</p>
-        `;
-
-        // Reset button
-        submitBtn.classList.remove('loading');
-        submitBtn.disabled = false;
-
-        // Scroll to error message
-        formStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
-
-    // Smooth scroll offset for sticky nav
-    const navHeader = document.querySelector('.nav-header');
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href === '#') return;
-
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          const navHeight = navHeader ? navHeader.offsetHeight : 0;
-          const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
-
-          window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
-  </script>
 </body>
 </html>
-
-
-
-
-
