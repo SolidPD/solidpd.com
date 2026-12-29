@@ -813,3 +813,112 @@ h4, h5, h6 {
     font-size: 1rem;
   }
 }
+
+/* ==================== Client-need cards + body copy ==================== */
+
+/* The three ways clients arrive -- develop something new, make a product
+
+   better, solve a difficult technical problem. Shared by the homepage and
+
+   the services overview, which is why they live here rather than on a page. */
+
+.lead {
+    max-width: 860px;
+    color: var(--gray-10);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+.section-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--primary-blue);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+.section-link::after {
+    content: ' \2192';
+  }
+
+.section-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+/* Three ways clients arrive. The brief treats these as the primary
+     routing device, ahead of the discipline list. */
+  .needs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+.need-card {
+    background: var(--dark-bg);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+.need-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-blue);
+  }
+
+.need-card h3 {
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+.need-card p {
+    color: var(--gray-10);
+    line-height: 1.7;
+  }
+
+.section-closing {
+    margin-top: 2rem;
+    color: var(--gray-10);
+    line-height: 1.8;
+  }
+
+@media (max-width: 900px) {
+  .needs-grid,
+      .proof-metrics {
+        grid-template-columns: 1fr;
+      }
+}
+
+/* ==================== Page content sections ============================ */
+
+/* The standard content band on the homepage, /about and /services. */
+
+/* ---- Homepage sections (Dec 2026 rewrite) ---- */
+  .page-section {
+    padding: 4.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+.page-section > h2 {
+    max-width: 900px;
+    margin-bottom: 1.25rem;
+  }
+
+@media (max-width: 768px) {
+  .page-section {
+        padding: 3rem 1.5rem;
+      }
+}

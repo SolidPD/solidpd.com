@@ -11,18 +11,18 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://solidpd.com/services">
 
-  <meta property="og:title" content="Services — Solid Product Design">
+  <meta property="og:title" content="Hardware Product Development Services | Solid Product Design">
   <meta property="og:description" content="End-to-end hardware product development services from research and strategy to manufacturing preparation.">
   <meta property="og:image" content="https://solidpd.com/images/logo-horizontal-white.png">
   <meta property="og:url" content="https://solidpd.com/services">
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Services — Solid Product Design">
+  <meta name="twitter:title" content="Hardware Product Development Services | Solid Product Design">
   <meta name="twitter:description" content="End-to-end hardware product development services from research and strategy to manufacturing preparation.">
   <meta name="twitter:image" content="https://solidpd.com/images/logo-horizontal-white.png">
 
-  <title>Services — Solid Product Design</title>
+  <title>Hardware Product Development Services | Solid Product Design</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,7 @@
 
   <link rel="stylesheet" href="css/site.css">
   <style>
+
 
     /* Services Grid Section */
     .services-section {
@@ -214,10 +215,12 @@
       outline: 2px solid var(--primary-blue);
       outline-offset: 4px;
       border-radius: 8px;
-    }</style>
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Navigation -->
   <nav class="nav-header">
     <div class="nav-container">
@@ -259,16 +262,45 @@
   </nav>
 
   <main id="main-content">
-  <!-- Page Header -->
-  <section class="page-header">
-    <h1>End-to-End Hardware Product Development</h1>
-    <p>
-      From crafting a comprehensive development strategy to scaling to pilot production and beyond, we provide the
-      complete range of expertise needed to transform your hardware concept into a successful commercial product.
-    </p>
-  </section>
+    <section class="page-header">
+      <h1>The expertise your hardware challenge needs</h1>
+      <p>
+        We bring together strategy, industrial design, mechanical engineering, electronics
+        and embedded software. Work with us to develop a complete product, or bring us in at
+        the point where specialized expertise can make the greatest difference.
+      </p>
+    </section>
 
-  <!-- Services Grid -->
+    <section class="page-section">
+      <h2>Where we usually come in</h2>
+      <p class="lead">
+        Most engagements start in one of three places. Each draws on a different mix of the
+        capabilities below.
+      </p>
+      <div class="needs-grid">
+        <div class="need-card">
+          <h3>Develop something new.</h3>
+          <p>Define the opportunity, uncover the critical risks, and turn a product concept into working hardware.</p>
+        </div>
+        <div class="need-card">
+          <h3>Make a product better.</h3>
+          <p>Bring focused expertise to a new feature, performance target, or design improvement.</p>
+        </div>
+        <div class="need-card">
+          <h3>Solve a difficult technical problem.</h3>
+          <p>Untangle inherited designs, uncover elusive bugs, and get a stalled project moving again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>Capabilities</h2>
+      <p class="lead">
+        Engage us across the development of a product or on a specific challenge. Select a
+        card to see what each discipline covers.
+      </p>
+    </section>
+
   <section class="services-section">
     <div class="services-grid">
       <!-- Card 1: Research & Strategy -->
@@ -410,22 +442,20 @@
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="cta-section">
-    <div class="cta-background">
-      <img src="images/assets/Let_s Build Something Extraordinary Image - Rezzi.jpg" alt="Engineering workspace" width="1400" height="788" loading="lazy" />
-    </div>
-    <div class="cta-content">
-      <h2>Let's Build Something Extraordinary Together</h2>
-      <div class="cta-buttons">
-        <a href="https://calendar.app.google/8KWMbY5n79jBBe4U9" target="_blank" rel="noopener" class="btn btn-primary">Schedule a Call</a>
-        <a href="contact.html" class="btn btn-secondary">Send a Message</a>
+    <section class="cta-section">
+      <div class="cta-background">
+        <img src="images/assets/Let_s Build Something Extraordinary Image - Rezzi.jpg" alt="Engineering workspace" width="1400" height="788" loading="lazy" />
       </div>
-    </div>
-  </section>
+      <div class="cta-content">
+        <h2>Let&rsquo;s build something extraordinary together</h2>
+        <div class="cta-buttons">
+          <a href="https://calendar.app.google/8KWMbY5n79jBBe4U9" target="_blank" rel="noopener" class="btn btn-primary">Schedule a Conversation</a>
+          <a href="contact.html" class="btn btn-secondary">Send a Message</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer site-footer">
     <div class="site-footer-main">
       <div class="site-footer-col">
@@ -454,25 +484,5 @@
 
   <script src="js/email-protection.js"></script>
   <script src="js/nav.js"></script>
-  <script>
-
-    // Flip card accessibility - toggle on click and Enter/Space key
-    document.querySelectorAll('.flip-card').forEach(card => {
-      card.addEventListener('click', () => {
-        card.classList.toggle('flipped');
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          card.classList.toggle('flipped');
-        }
-      });
-    });
-  </script>
 </body>
 </html>
-
-
-
-

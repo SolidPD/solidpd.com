@@ -496,90 +496,6 @@
     .bridge-window .pcbg .silk { font: 700 6.5px var(--hb-mono); fill: rgba(255, 255, 255, 0.8); }
     .bridge-window .pcbg .led { fill: #5ae6ab; }
 
-    /* ---- Homepage sections (Dec 2026 rewrite) ---- */
-    .home-section {
-      padding: 4.5rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .home-section > h2 {
-      max-width: 900px;
-      margin-bottom: 1.25rem;
-    }
-
-    .home-lead {
-      max-width: 860px;
-      color: var(--gray-10);
-      font-size: 1.1rem;
-      line-height: 1.8;
-      margin-bottom: 1.25rem;
-    }
-
-    .home-link {
-      display: inline-block;
-      margin-top: 1.5rem;
-      color: var(--primary-blue);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-
-    .home-link::after {
-      content: ' \2192';
-    }
-
-    .home-link:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Three ways clients arrive. The brief treats these as the primary
-       routing device, ahead of the discipline list. */
-    .needs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 2.5rem;
-    }
-
-    .need-card {
-      background: var(--dark-bg);
-      border-radius: 8px;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .need-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--primary-blue);
-    }
-
-    .need-card h3 {
-      font-size: 1.2rem;
-      color: var(--white);
-      margin-bottom: 0.75rem;
-    }
-
-    .need-card p {
-      color: var(--gray-10);
-      line-height: 1.7;
-    }
-
-    .home-closing {
-      margin-top: 2rem;
-      color: var(--gray-10);
-      line-height: 1.8;
-    }
-
     /* The engineer-directed loop, spelled out rather than compressed into
        four verbs, because engineer direction is the point. */
     .loop-steps {
@@ -681,10 +597,6 @@
     }
 
     @media (max-width: 900px) {
-      .needs-grid,
-      .proof-metrics {
-        grid-template-columns: 1fr;
-      }
 
       .capability-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -692,15 +604,11 @@
     }
 
     @media (max-width: 768px) {
-      .home-section {
-        padding: 3rem 1.5rem;
-      }
 
       .capability-grid {
         grid-template-columns: 1fr;
       }
-    }
-  </style>
+    }</style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -782,9 +690,9 @@
       </div>
     </section>
 
-    <section class="home-section">
+    <section class="page-section">
       <h2>We meet you where you are</h2>
-      <p class="home-lead">
+      <p class="lead">
         You might be developing an entirely new product, adding a feature to an existing
         one, or trying to solve an engineering problem that has stalled your team.
         Whatever the starting point, the goal is the same: find the right path forward
@@ -804,51 +712,51 @@
           <p>Untangle inherited designs, uncover elusive bugs, and get a stalled project moving again.</p>
         </div>
       </div>
-      <p class="home-closing">
+      <p class="section-closing">
         We work particularly well with growing hardware startups and established teams
         pursuing new technology and products.
       </p>
-      <a href="services.html" class="home-link">Explore our services</a>
+      <a href="services.html" class="section-link">Explore our services</a>
     </section>
 
-    <section class="home-section">
+    <section class="page-section">
       <h2>We start with questions, not assumptions</h2>
-      <p class="home-lead">
+      <p class="lead">
         Hardware development is full of uncertainty. What does the user actually need?
         Which technical approach will work? What will make the biggest difference to the
         product?
       </p>
-      <p class="home-lead">
+      <p class="lead">
         We don&rsquo;t assume that we or our clients already know the answers. We bring the
         experience to ask better questions, the judgment to identify the most important
         unknowns, and the tools to test them. We let customer feedback, physical
         measurements, and real-world testing shape the decisions we make together.
       </p>
-      <p class="home-lead">
+      <p class="lead">
         Our development plans are built around the realities of your project, not a
         prescribed sequence of activities.
       </p>
-      <a href="approach.html" class="home-link">Explore our approach</a>
+      <a href="approach.html" class="section-link">Explore our approach</a>
     </section>
 
-    <section class="home-section">
+    <section class="page-section">
       <h2>A small team, by design</h2>
-      <p class="home-lead">
+      <p class="lead">
         We believe excellent products come from people who care deeply about their craft.
         We&rsquo;ve deliberately built a focused team of experienced designers and engineers
         who work closely together and take pride in the quality of their work.
       </p>
-      <p class="home-lead">
+      <p class="lead">
         You get direct access to the people doing the work, thoughtful recommendations
         grounded in experience, and a partner willing to question the plan when the
         evidence points in a better direction.
       </p>
-      <p class="home-lead">
+      <p class="lead">
         Years of working alongside hardware founders, including technical due diligence
         for NextFab Ventures, have taught us to see the technical decisions in the context
         of the product and business they support.
       </p>
-      <a href="team.html" class="home-link">Meet Solid</a>
+      <a href="team.html" class="section-link">Meet Solid</a>
     </section>
 
     <section class="bridge-section" aria-labelledby="bridge-title">
@@ -937,9 +845,9 @@
       </div>
     </section>
 
-    <section class="home-section">
+    <section class="page-section">
       <h2>Hardware development expertise</h2>
-      <p class="home-lead">
+      <p class="lead">
         From an initial product strategy to design, engineering, validation and
         preparation for manufacturing, we bring the capabilities required to move a
         hardware project forward. Engage us across the development of a product or on a
@@ -956,9 +864,9 @@
       </div>
     </section>
 
-    <section class="home-section">
+    <section class="page-section">
       <h2>Work that demonstrates the difference</h2>
-      <p class="home-lead">
+      <p class="lead">
         A selection of the products we have helped bring into the world.
       </p>
     </section>
@@ -1013,8 +921,8 @@
       </div>
     </section>
 
-    <section class="home-section">
-      <a href="work.html" class="home-link">See all our work</a>
+    <section class="page-section">
+      <a href="work.html" class="section-link">See all our work</a>
     </section>
 
     <section class="clients-section">
@@ -1053,7 +961,7 @@
       </div>
       <div class="cta-content">
         <h2>What are you trying to solve?</h2>
-        <p class="home-lead">
+        <p class="lead">
           Tell us what you&rsquo;re building, what&rsquo;s keeping you from moving forward, or what
           you&rsquo;d like to improve. We&rsquo;ll explore whether we&rsquo;re the right partner and what a
           sensible next step might look like.
